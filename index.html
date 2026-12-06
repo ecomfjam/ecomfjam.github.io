@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECOMFJAM · Solicitud</title>
+<meta name="description" content="Montamos y operamos tu tienda Shopify contigo. Solicitud en 2 minutos, presupuestos desde 500 $.">
+<meta property="og:title" content="ECOMFJAM · Tu tienda Shopify, montada y operada contigo">
+<meta property="og:description" content="Responde 8 preguntas y te escribimos por WhatsApp. Presupuestos desde 500 $.">
+<meta property="og:image" content="https://ecomfjam.github.io/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#CBFA32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directo, cercano, sin promesas. IDEA: una solicitud que se rellena como un chat rápido, una pregunta por pantalla.
+   PICTURE: el propio formulario, grande, con barra de progreso. COLOUR: lima de marca #CBFA32 sobre tinta; blanco de día.
+   TYPE: Inter Tight 800 para títulos, Inter para texto. LAYOUT: una columna de 560px, botones grandes para el pulgar. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f2,#0b0c0f);--card:light-dark(#ffffff,#15171c);--ink:light-dark(#0b0c0f,#f3f4f1);--mute:light-dark(#5b6068,#a3a8b0);--line:light-dark(#dfe2da,#2a2d34);--lime:#CBFA32;--lime-ink:#0b0c0f;--err:light-dark(#c62828,#ff7b7b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px max(5vw,16px);max-width:640px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font:800 15px "Inter Tight",sans-serif;letter-spacing:.08em}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--lime);display:grid;place-items:center}
+.wrap{max-width:640px;margin:0 auto;padding:4px max(5vw,16px) 48px}
+.lead h1{font-size:clamp(32px,7vw,46px)}
+.lead p{color:var(--mute);margin:12px 0 0;font-size:17px}
+.card{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,32px);box-shadow:0 20px 50px -30px rgba(0,0,0,.35)}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.prog b{display:block;height:100%;width:0;background:var(--lime);transition:width .35s ease}
+.step-n{font-size:14px;color:var(--mute);margin:14px 0 6px}
+.q h2{font-size:clamp(24px,5vw,30px)}
+.q .hint{color:var(--mute);font-size:15px;margin:8px 0 0}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);font:600 16px Inter,sans-serif;text-align:left;cursor:pointer}
+.opt:hover{border-color:var(--mute)}.opt[aria-pressed=true]{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 18%,transparent)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.opt .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--mute);flex:none}.opt[aria-pressed=true] .dot{border-color:var(--lime);background:var(--lime)}
+label.f{display:block;font-weight:600;margin-top:20px}
+input[type=text],input[type=tel],input[type=email]{width:100%;margin-top:8px;height:54px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);font:16px Inter,sans-serif}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:var(--err);font-size:14px;margin-top:10px;min-height:20px}
+.nav{display:flex;gap:10px;margin-top:22px}
+.btn{flex:1;min-height:54px;border-radius:14px;border:0;font:700 16px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.btn.go{background:var(--lime);color:var(--lime-ink)}.btn.back{flex:0 0 110px;background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:15px;color:var(--mute)}.check input{width:22px;height:22px;margin-top:2px;accent-color:#9bd10f;flex:none}
+.sum{margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sum div{display:flex;justify-content:space-between;gap:14px;padding:11px 14px;border-top:1px solid var(--line);font-size:15px}.sum div:first-child{border-top:0}.sum span{color:var(--mute)}.sum b{text-align:right}
+.tag{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:999px;font:700 13px Inter,sans-serif;background:var(--lime);color:var(--lime-ink)}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.how{margin-top:30px;display:grid;gap:14px}
+.how>div{display:flex;gap:14px;align-items:flex-start}.how i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font:800 15px "Inter Tight",sans-serif;font-style:normal}
+.how p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.foot{max-width:640px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--mute);font-size:13px}
+</style>
+<header class="top"><div class="brand"><i><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><rect x="30" y="10" width="40" height="17" rx="4" fill="#0b0c0f"/><rect x="30" y="34" width="40" height="15" rx="4" fill="none" stroke="#0b0c0f" stroke-width="7"/><rect x="30" y="56" width="40" height="15" rx="4" fill="none" stroke="#0b0c0f" stroke-width="7"/><rect x="30" y="78" width="40" height="15" rx="4" fill="none" stroke="#0b0c0f" stroke-width="7"/></svg></i>ECOMFJAM</div><span style="font-size:14px;color:var(--mute)">2 minutos</span></header>
+
+<main class="wrap">
+ <section class="lead">
+  <h1>Montamos y operamos tu tienda Shopify contigo</h1>
+  <p>Responde unas preguntas rápidas y te escribimos por WhatsApp para ver si encajamos. Trabajamos con presupuestos desde 500 $.</p>
+ </section>
+
+ <form class="card" id="f" novalidate autocomplete="on">
+  <div class="prog" aria-hidden="true"><b id="bar"></b></div>
+  <p class="step-n" id="stepN">Pregunta 1 de 9</p>
+  <div class="hp" aria-hidden="true"><label>Web <input type="text" name="website" id="hp" tabindex="-1" autocomplete="off"></label></div>
+  <div class="q" id="q" aria-live="polite"></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="nav"><button type="button" class="btn back" id="back">Atrás</button><button type="submit" class="btn go" id="next">Siguiente</button></div>
+ </form>
+
+ <section class="how" aria-label="Cómo funciona">
+  <div><i>1</i><div><b>Nos cuentas tu caso</b><p>Este formulario. Sin compromiso.</p></div></div>
+  <div><i>2</i><div><b>Te escribimos por WhatsApp</b><p>Vemos tu presupuesto, tu producto o idea y qué esperas.</p></div></div>
+  <div><i>3</i><div><b>Si encajamos, arrancamos</b><p>Montamos la tienda y la trabajamos contigo. Tú decides cada paso de dinero.</p></div></div>
+ </section>
+</main>
+<footer class="foot">ECOMFJAM no garantiza ventas ni ingresos: cada tienda depende del producto, el presupuesto y las pruebas. Tus datos solo se usan para contactarte sobre esta solicitud.</footer>
+
+<script>
+{
+const WHATSAPP = "34614674981";            // número de ECOMFJAM con código de país, solo dígitos. Ej: 34600111222
+const MIN_SECONDS = 8;          // antibots: tiempo mínimo para rellenar
+const t0 = Date.now();
+const a = 2 + Math.floor(Math.random()*6), b = 1 + Math.floor(Math.random()*5);
+const Q = [
+ {id:"nombre", t:"¿Cómo te llamas?", type:"text", ph:"Tu nombre y apellido", ac:"name"},
+ {id:"pais", t:"¿En qué país vives?", opts:["Estados Unidos","México","Colombia","Venezuela","España","Otro país"], other:"pais_otro"},
+ {id:"whatsapp", t:"¿Tu WhatsApp?", hint:"Con el código de tu país, para poder escribirte.", type:"tel", ph:"+1 305 000 0000", ac:"tel"},
+ {id:"experiencia", t:"¿Has vendido online antes?", opts:["Nunca","Sí, algo, pero sin resultados claros","Sí, tengo o tuve una tienda activa"]},
+ {id:"objetivo", t:"¿Qué buscas?", opts:["Que me monten la tienda","Montarla y operarla juntos","Mejorar una tienda que ya tengo"]},
+ {id:"producto", t:"¿Tienes producto o nicho?", opts:["Sí, ya sé qué vender","Tengo una idea","No, necesito ayuda para elegir"]},
+ {id:"presupuesto", t:"¿Tienes presupuesto para empezar?", hint:"Incluye la tienda, el producto y los primeros anuncios.", opts:["500 – 1.000 $","1.000 – 2.500 $","2.500 – 5.000 $","Más de 5.000 $","Todavía no tengo presupuesto"]},
+ {id:"inicio", t:"¿Cuándo quieres empezar?", opts:["Esta semana","Este mes","En 1 a 3 meses","Solo estoy mirando"]},
+ {id:"humano", t:"Último paso", type:"human"}
+];
+const A = {}; let i = 0, done = false;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function render(){
+  const q = Q[i];
+  $("bar").style.width = (i/Q.length*100) + "%";
+  $("stepN").textContent = "Pregunta " + (i+1) + " de " + Q.length;
+  $("err").textContent = ""; $("back").style.visibility = i ? "visible" : "hidden";
+  $("next").textContent = i === Q.length-1 ? "Ver mi solicitud" : "Siguiente";
+  let h = '<h2 id="qt">' + esc(q.t) + '</h2>' + (q.hint ? '<p class="hint">' + esc(q.hint) + '</p>' : '');
+  if (q.opts){
+    h += '<div class="opts" role="group" aria-labelledby="qt">' + q.opts.map(o =>
+      '<button type="button" class="opt" aria-pressed="' + (A[q.id]===o) + '" data-v="' + esc(o) + '"><span class="dot"></span>' + esc(o) + '</button>').join('') + '</div>';
+    if (q.other && A[q.id] === "Otro país") h += '<label class="f">¿Cuál?<input type="text" id="other" value="' + esc(A[q.other]||"") + '" autocomplete="country-name"></label>';
+  } else if (q.type === "human"){
+    h += '<label class="f">Para saber que eres una persona: ¿cuánto es ' + a + ' + ' + b + '?<input type="text" inputmode="numeric" id="hum" autocomplete="off" value="' + esc(A.humano||"") + '"></label>' +
+      '<label class="check"><input type="checkbox" id="ok"' + (A.consent ? " checked" : "") + '><span>Acepto que ECOMFJAM me contacte por WhatsApp sobre esta solicitud.</span></label>';
+  } else {
+    h += '<label class="f" for="inp">' + esc(q.ph) + '</label><input id="inp" type="' + q.type + '" autocomplete="' + q.ac + '" value="' + esc(A[q.id]||"") + '">';
+  }
+  $("q").innerHTML = h;
+  const first = $("q").querySelector('input,.opt'); if (first && i) first.focus({preventScroll:true});
+}
+$("q").addEventListener("click", e => {
+  const o = e.target.closest(".opt"); if (!o) return;
+  const q = Q[i]; A[q.id] = o.dataset.v;
+  if (q.other && o.dataset.v === "Otro país"){ render(); $("other").focus(); return; }
+  render(); setTimeout(next, 180);
+});
+function valid(){
+  const q = Q[i];
+  if (q.type === "text"){ const v = $("inp").value.trim(); if (v.length < 2) return "Escribe tu nombre."; A[q.id] = v; }
+  if (q.type === "tel"){ const v = $("inp").value.trim(), d = v.replace(/\D/g,""); if (d.length < 8 || d.length > 15) return "Escribe un número válido con código de país."; A[q.id] = v; }
+  if (q.opts && !A[q.id]) return "Elige una opción.";
+  if (q.other && A[q.id] === "Otro país"){ const v = ($("other")?.value||"").trim(); if (v.length < 2) return "Escribe tu país."; A[q.other] = v; }
+  if (q.type === "human"){
+    A.humano = $("hum").value.trim(); A.consent = $("ok").checked;
+    if (parseInt(A.humano,10) !== a + b) return "La suma no es correcta.";
+    if (!A.consent) return "Marca la casilla para que podamos escribirte.";
+    if ($("hp").value) return "No se pudo enviar.";
+    if ((Date.now() - t0)/1000 < MIN_SECONDS) return "Ve un poco más despacio y vuelve a intentarlo.";
+  }
+  return "";
+}
+function next(){ const m = valid(); if (m){ $("err").textContent = m; return; } if (i < Q.length-1){ i++; render(); } else summary(); }
+$("f").addEventListener("submit", e => { e.preventDefault(); next(); });
+$("back").addEventListener("click", () => { if (done){ done = false; $("wa")?.remove(); $("next").style.display = ""; render(); return; } if (i){ i--; render(); } });
+
+function score(){
+  const p = A.presupuesto, s = A.inicio;
+  if (p.startsWith("Todavía")) return "FRÍO · sin presupuesto";
+  const big = !p.startsWith("500"), soon = s === "Esta semana" || s === "Este mes";
+  if (soon && (big || A.producto.startsWith("Sí"))) return "CALIENTE";
+  if (s === "Solo estoy mirando") return "FRÍO · solo mirando";
+  return "TIBIO";
+}
+function summary(){
+  const pais = A.pais === "Otro país" ? A.pais_otro : A.pais, sc = score();
+  const rows = [["Nombre",A.nombre],["País",pais],["WhatsApp",A.whatsapp],["Ha vendido antes",A.experiencia],["Busca",A.objetivo],["Producto",A.producto],["Presupuesto",A.presupuesto],["Quiere empezar",A.inicio]];
+  const msg = "🟢 *Nueva solicitud ECOMFJAM*\n🔥 Prioridad: " + sc + "\n\n" + rows.map(r => "▪️ *" + r[0] + ":* " + r[1]).join("\n") + "\n\n🕒 " + new Date().toLocaleString("es-ES");
+  const href = WHATSAPP ? "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg) : "";
+  $("bar").style.width = "100%"; $("stepN").textContent = "Listo"; $("err").textContent = "";
+  $("q").innerHTML = '<h2>Revisa tu solicitud</h2><p class="hint">Pulsa el botón y se abrirá WhatsApp con todo escrito. Solo dale a enviar.</p>' +
+    '<div class="sum">' + rows.map(r => '<div><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>').join('') + '</div>' +
+    (A.presupuesto.startsWith("Todavía") ? '<p class="note">Trabajamos desde 500 $. Puedes enviarla igual y te mandamos el mapa gratis para empezar.</p>' : '');
+  $("back").style.visibility = "visible"; $("next").style.display = "none"; done = true;
+  const w = document.createElement(href ? "a" : "button"); w.className = "btn go"; w.id = "wa";
+  if (href){ w.href = href; w.target = "_blank"; w.rel = "noopener"; w.textContent = "Enviar por WhatsApp"; } else { w.disabled = true; w.textContent = "WhatsApp sin configurar"; }
+  $("next").after(w);
+}
+render();
+}
+</script>
+</body>
+</html>
